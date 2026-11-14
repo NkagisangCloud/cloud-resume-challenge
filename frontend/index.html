@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nkagisang Matshego — Cloud & DevOps Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #0A1628;
+      --navy-mid:  #111E33;
+      --navy-card: #152040;
+      --teal:      #00C9A7;
+      --teal-dim:  #00C9A720;
+      --amber:     #F5A623;
+      --off-white: #F0EDE6;
+      --slate:     #8892A4;
+      --border:    #1E2E4A;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body:    'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--off-white);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Layout ── */
+    .page {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    /* ── Header / Hero ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 32px;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--off-white);
+    }
+
+    .hero-name span {
+      display: block;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-weight: 500;
+      color: var(--teal);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--slate);
+    }
+
+    .hero-meta a { color: var(--slate); }
+    .hero-meta a:hover { color: var(--teal); text-decoration: none; }
+
+    /* Visitor counter badge */
+    .visitor-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--teal-dim);
+      border: 1px solid var(--teal);
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--teal);
+      margin-top: 16px;
+      letter-spacing: 0.01em;
+    }
+
+    .visitor-badge .dot {
+      width: 7px; height: 7px;
+      background: var(--teal);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .visitor-badge .dot { animation: none; }
+    }
+
+    /* ── Two-column body ── */
+    .body-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 0 48px;
+      margin-top: 40px;
+    }
+
+    /* ── Section ── */
+    .section { margin-bottom: 36px; }
+
+    .section-label {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── Experience card ── */
+    .exp-item { margin-bottom: 24px; }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 2px;
+    }
+
+    .exp-role {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--off-white);
+    }
+
+    .exp-date {
+      font-size: 12px;
+      color: var(--slate);
+      white-space: nowrap;
+    }
+
+    .exp-company {
+      font-size: 13px;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      padding: 0;
+    }
+
+    .exp-bullets li {
+      position: relative;
+      padding-left: 16px;
+      color: var(--off-white);
+      opacity: 0.85;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .exp-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+      font-size: 10px;
+      top: 3px;
+    }
+
+    /* Achievement highlight */
+    .highlight {
+      color: var(--amber);
+      font-weight: 500;
+    }
+
+    /* ── Project card ── */
+    .project-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .project-card:hover { border-color: var(--teal); }
+
+    .project-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--off-white);
+    }
+
+    .project-link {
+      font-size: 11px;
+      color: var(--teal);
+      white-space: nowrap;
+    }
+
+    .project-desc {
+      font-size: 13px;
+      color: var(--off-white);
+      opacity: 0.8;
+      margin-bottom: 10px;
+    }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tag {
+      font-size: 11px;
+      font-family: var(--font-display);
+      font-weight: 500;
+      background: var(--teal-dim);
+      color: var(--teal);
+      border-radius: 3px;
+      padding: 2px 8px;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar { }
+
+    /* Skills */
+    .skill-group { margin-bottom: 20px; }
+
+    .skill-group-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--slate);
+      margin-bottom: 8px;
+      font-family: var(--font-display);
+    }
+
+    .skill-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .chip {
+      font-size: 12px;
+      font-family: var(--font-display);
+      background: var(--navy-mid);
+      border: 1px solid var(--border);
+      color: var(--off-white);
+      border-radius: 3px;
+      padding: 3px 9px;
+    }
+
+    /* Certs */
+    .cert-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .cert-icon {
+      width: 32px; height: 32px;
+      min-width: 32px;
+      background: var(--teal-dim);
+      border: 1px solid var(--teal);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .cert-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--off-white);
+      line-height: 1.3;
+    }
+
+    .cert-issuer {
+      font-size: 11px;
+      color: var(--slate);
+    }
+
+    /* Contact links */
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: var(--slate);
+    }
+
+    .contact-item a { color: var(--off-white); }
+    .contact-item a:hover { color: var(--teal); text-decoration: none; }
+
+    .contact-icon {
+      width: 16px;
+      color: var(--teal);
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    /* Education */
+    .edu-item { margin-bottom: 14px; }
+
+    .edu-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--off-white);
+      font-family: var(--font-display);
+    }
+
+    .edu-detail {
+      font-size: 12px;
+      color: var(--slate);
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--slate);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-meta { align-items: flex-start; }
+      .body-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ── Hero ── -->
+  <header class="hero">
+    <div>
+      <h1 class="hero-name">
+        Nkagisang Matshego
+        <span>Cloud &amp; DevOps Engineer</span>
+      </h1>
+      <div class="visitor-badge">
+        <span class="dot"></span>
+        <span id="visitor-count">— </span> profile views
+      </div>
+    </div>
+    <div class="hero-meta">
+      <span>📍 Johannesburg, South Africa</span>
+      <a href="mailto:Nkagisangmatshego75@gmail.com">Nkagisangmatshego75@gmail.com</a>
+      <a href="https://github.com/NkagisangCloud" target="_blank" rel="noopener">github.com/NkagisangCloud</a>
+      <a href="https://www.linkedin.com/in/nkagisang-matshego-214658323" target="_blank" rel="noopener">linkedin.com/in/nkagisang</a>
+    </div>
+  </header>
+
+  <!-- ── Body ── -->
+  <div class="body-grid">
+
+    <!-- ── Main column ── -->
+    <main>
+
+      <!-- Summary -->
+      <section class="section">
+        <h2 class="section-label">Profile</h2>
+        <p style="font-size:14px; opacity:0.9; line-height:1.75;">
+          Self-taught Cloud &amp; DevOps Engineer specialising in AWS infrastructure, GitOps pipelines, and cloud-native application deployment. Proven ability to design and implement production-grade systems — from serverless APIs to containerised microservices on EKS — without formal degree requirements. Passionate about infrastructure as code, cost optimisation, and building systems that scale.
+        </p>
+      </section>
+
+      <!-- Projects -->
+      <section class="section">
+        <h2 class="section-label">Projects</h2>
+
+        <div class="project-card">
+          <div class="project-card-header">
+            <div class="project-title">Cloud-Native E-Commerce Platform on EKS</div>
+            <a class="project-link" href="https://github.com/NkagisangCloud" target="_blank" rel="noopener">↗ GitHub</a>
+          </div>
+          <p class="project-desc">Production-grade Kubernetes platform with GitOps delivery, progressive deployments, full observability stack, and policy enforcement.</p>
+          <div class="tag-row">
+            <span class="tag">EKS</span><span class="tag">ArgoCD</span><span class="tag">Helm</span>
+            <span class="tag">Argo Rollouts</span><span class="tag">Prometheus</span><span class="tag">Grafana</span>
+            <span class="tag">Loki</span><span class="tag">OpenTelemetry</span><span class="tag">Istio</span>
+            <span class="tag">OPA Gatekeeper</span><span class="tag">Falco</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-card-header">
+            <div class="project-title">Automated Cloud Cost Optimisation Bot</div>
+            <a class="project-link" href="https://github.com/NkagisangCloud" target="_blank" rel="noopener">↗ GitHub</a>
+          </div>
+          <p class="project-desc">Event-driven bot that continuously analyses AWS spend, identifies waste, and executes automated remediation actions to reduce cloud costs.</p>
+          <div class="tag-row">
+            <span class="tag">Lambda</span><span class="tag">EventBridge</span><span class="tag">Athena</span>
+            <span class="tag">Python</span><span class="tag">Boto3</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-card-header">
+            <div class="project-title">Multi-Environment GitOps Pipeline</div>
+            <a class="project-link" href="https://github.com/NkagisangCloud" target="_blank" rel="noopener">↗ GitHub</a>
+          </div>
+          <p class="project-desc">End-to-end GitOps pipeline with policy-as-code enforcement, OIDC keyless auth, and environment promotion gates across dev/staging/prod.</p>
+          <div class="tag-row">
+            <span class="tag">Terraform</span><span class="tag">GitHub Actions</span>
+            <span class="tag">OPA/Conftest</span><span class="tag">OIDC</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-card-header">
+            <div class="project-title">Containerised Microservices on ECS Fargate</div>
+            <a class="project-link" href="https://github.com/NkagisangCloud" target="_blank" rel="noopener">↗ GitHub</a>
+          </div>
+          <p class="project-desc">Multi-service containerised application deployed on serverless ECS Fargate with load balancing, auto-scaling, and centralised logging.</p>
+          <div class="tag-row">
+            <span class="tag">ECS Fargate</span><span class="tag">Docker</span>
+            <span class="tag">ALB</span><span class="tag">CloudWatch</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-card-header">
+            <div class="project-title">Production-Grade HA VPC</div>
+            <a class="project-link" href="https://github.com/NkagisangCloud" target="_blank" rel="noopener">↗ GitHub</a>
+          </div>
+          <p class="project-desc">Highly-available multi-AZ VPC architecture with public/private subnets, NAT gateways, VPC endpoints, and security group segmentation.</p>
+          <div class="tag-row">
+            <span class="tag">VPC</span><span class="tag">Terraform</span>
+            <span class="tag">NAT Gateway</span><span class="tag">VPC Endpoints</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-card-header">
+            <div class="project-title">Cloud Resume Challenge</div>
+            <a class="project-link" href="https://github.com/NkagisangCloud" target="_blank" rel="noopener">↗ GitHub</a>
+          </div>
+          <p class="project-desc">This page — serverless resume hosted on S3 + CloudFront with a Python Lambda visitor counter backed by DynamoDB, deployed via GitHub Actions CI/CD.</p>
+          <div class="tag-row">
+            <span class="tag">S3</span><span class="tag">CloudFront</span><span class="tag">Lambda</span>
+            <span class="tag">API Gateway</span><span class="tag">DynamoDB</span><span class="tag">GitHub Actions</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Education -->
+      <section class="section">
+        <h2 class="section-label">Education</h2>
+        <div class="edu-item">
+          <div class="edu-name">Self-Directed Cloud Engineering</div>
+          <div class="edu-detail">AWS documentation, A Cloud Guru, Linux Foundation — 2022–present</div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar">
+
+      <!-- Certifications -->
+      <section class="section">
+        <h2 class="section-label">Certifications</h2>
+
+        <div class="cert-item">
+          <div class="cert-icon">☁️</div>
+          <div>
+            <div class="cert-name">AWS Solutions Architect – Associate</div>
+            <div class="cert-issuer">Amazon Web Services · SAA-C03</div>
+          </div>
+        </div>
+
+        <div class="cert-item">
+          <div class="cert-icon">☁️</div>
+          <div>
+            <div class="cert-name">AWS Cloud Practitioner</div>
+            <div class="cert-issuer">Amazon Web Services</div>
+          </div>
+        </div>
+
+        <div class="cert-item">
+          <div class="cert-icon">☁️</div>
+          <div>
+            <div class="cert-name">AWS Technical Essentials</div>
+            <div class="cert-issuer">Amazon Web Services</div>
+          </div>
+        </div>
+
+        <div class="cert-item">
+          <div class="cert-icon">🤖</div>
+          <div>
+            <div class="cert-name">AWS Intro to Generative AI</div>
+            <div class="cert-issuer">Amazon Web Services · Badge</div>
+          </div>
+        </div>
+
+        <div class="cert-item">
+          <div class="cert-icon">☁️</div>
+          <div>
+            <div class="cert-name">Azure AI Engineer Associate <span class="highlight">(in progress)</span></div>
+            <div class="cert-issuer">Microsoft · AI-102</div>
+          </div>
+        </div>
+
+        <div class="cert-item">
+          <div class="cert-icon">☁️</div>
+          <div>
+            <div class="cert-name">Azure Micro-credential</div>
+            <div class="cert-issuer">Microsoft</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section class="section">
+        <h2 class="section-label">Skills</h2>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Cloud Platforms</div>
+          <div class="skill-chips">
+            <span class="chip">AWS</span>
+            <span class="chip">Azure</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Infrastructure as Code</div>
+          <div class="skill-chips">
+            <span class="chip">Terraform</span>
+            <span class="chip">CloudFormation</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Containers & Orchestration</div>
+          <div class="skill-chips">
+            <span class="chip">Kubernetes</span>
+            <span class="chip">EKS</span>
+            <span class="chip">ECS Fargate</span>
+            <span class="chip">Docker</span>
+            <span class="chip">Helm</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">CI/CD & GitOps</div>
+          <div class="skill-chips">
+            <span class="chip">GitHub Actions</span>
+            <span class="chip">ArgoCD</span>
+            <span class="chip">Argo Rollouts</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Observability</div>
+          <div class="skill-chips">
+            <span class="chip">Prometheus</span>
+            <span class="chip">Grafana</span>
+            <span class="chip">Loki</span>
+            <span class="chip">OpenTelemetry</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Security & Policy</div>
+          <div class="skill-chips">
+            <span class="chip">OPA Gatekeeper</span>
+            <span class="chip">Falco</span>
+            <span class="chip">IAM</span>
+            <span class="chip">OIDC</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Languages</div>
+          <div class="skill-chips">
+            <span class="chip">Python</span>
+            <span class="chip">Boto3</span>
+            <span class="chip">Bash</span>
+            <span class="chip">HCL</span>
+            <span class="chip">YAML</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Networking</div>
+          <div class="skill-chips">
+            <span class="chip">VPC</span>
+            <span class="chip">Route 53</span>
+            <span class="chip">CloudFront</span>
+            <span class="chip">ALB</span>
+            <span class="chip">Istio</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section">
+        <h2 class="section-label">Contact</h2>
+        <div class="contact-item">
+          <span class="contact-icon">✉</span>
+          <a href="mailto:Nkagisangmatshego75@gmail.com">Nkagisangmatshego75@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">⌥</span>
+          <a href="https://github.com/NkagisangCloud" target="_blank" rel="noopener">github.com/NkagisangCloud</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">in</span>
+          <a href="https://www.linkedin.com/in/nkagisang-matshego-214658323" target="_blank" rel="noopener">linkedin.com/in/nkagisang</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">📍</span>
+          <span>Johannesburg, South Africa</span>
+        </div>
+      </section>
+
+    </aside>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <p>Built with AWS · S3 · CloudFront · Lambda · DynamoDB · GitHub Actions</p>
+    <p style="margin-top:4px;">© 2026 Nkagisang Matshego</p>
+  </footer>
+
+</div>
+
+<!-- ── Visitor counter script ── -->
+<script>
+  const API_URL = 'https://1yh2x427e4.execute-api.us-east-1.amazonaws.com/counter';
+
+  async function fetchVisitorCount() {
+    try {
+      const res = await fetch(API_URL);
+      const data = await res.json();
+      const count = data.count ?? data.visitor_count ?? '—';
+      document.getElementById('visitor-count').textContent =
+        Number(count).toLocaleString();
+    } catch (err) {
+      console.error('Visitor counter unavailable:', err);
+      document.getElementById('visitor-count').textContent = '—';
+    }
+  }
+
+  fetchVisitorCount();
+</script>
+
+</body>
+</html>
