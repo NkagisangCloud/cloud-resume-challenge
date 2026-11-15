@@ -1,0 +1,36 @@
+name: Deploy frontend
+on: 
+push:
+branches: [main]
+paths:
+-"frontend/**"
+-".github/workflows/frontend.yml"
+workflow_dispatch:
+
+permissions:
+id-token: write
+contents: read
+
+env:
+AWS_REGION: us-east-1
+ROLE_ARN: arn:aws:iam::629380420380:role/github-actions-cloud-resume
+BUCKET: cloud-resume7
+DISTRIBUTION_ID: E310JILMC80B90
+
+jobs:
+deploy:
+runs-on: ubuntu-latest
+steps:
+-uses: actions/checkout@v4
+
+-uses: aws-actions/configure-aws-credentials@v4
+with:
+role-to-assume: ${{ env.ROLE_ARN }}
+aws-region: ${{ env.AWS_REGION }}
+
+# --exclude keeps your manually uploaded screenshots/ folder safe from --delete
+-name: Sync site to S3
+run: aws s3 sync frontend/ s3://${{ env.BUCKET }} --delete --exclude "screenshots/*"
+
+-name: Invalidate CloudFront cache
+run: aws cloudfront create_invalidation --distribution-id ${{ env.DISTRIBUTION_ID }} --paths "/*"
