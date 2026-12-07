@@ -371,6 +371,83 @@
       .hero-meta { align-items: flex-start; }
       .body-grid { grid-template-columns: 1fr; }
     }
+  
+    .wip-badge {
+      font-size: 10px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      background: #F5A62320;
+      color: var(--amber);
+      border: 1px solid var(--amber);
+      border-radius: 3px;
+      padding: 2px 8px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .screenshot-item { display: flex; flex-direction: column; }
+    .screenshot-thumb {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .screenshot-thumb:hover { border-color: var(--teal); }
+    .screenshot-caption {
+      font-size: 11px;
+      color: var(--slate);
+      margin-top: 4px;
+      text-align: center;
+    }
+    details.evidence { margin: 10px 0 12px; }
+    details.evidence summary {
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--teal);
+      list-style: none;
+    }
+    details.evidence summary::-webkit-details-marker { display: none; }
+    details.evidence summary::before { content: '\25B8  '; }
+    details.evidence[open] summary::before { content: '\25BE  '; }
+    details.evidence .screenshot-grid { margin-top: 10px; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 16px; right: 20px;
+      color: var(--slate);
+      font-size: 28px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .lightbox-close:hover { color: var(--off-white); }
   </style>
 </head>
 <body>
@@ -429,12 +506,60 @@
           </div>
         </div>
 
+        <!-- Self-Healing Infrastructure -->
+        <div class="project-card">
+          <div class="project-card-header">
+            <div class="project-title">Self-Healing Infrastructure <span class="wip-badge">In Progress</span></div>
+            <a class="project-link" href="https://github.com/NkagisangCloud" target="_blank" rel="noopener">↗ GitHub</a>
+          </div>
+          <p class="project-desc">Fault-tolerant AWS infrastructure that detects, diagnoses, and remediates itself automatically. CloudWatch detects anomalies, Step Functions orchestrates diagnosis and remediation back into the ASG, and every incident is logged to DynamoDB and summarised in plain English by Amazon Bedrock.</p>
+          <div class="tag-row">
+            <span class="tag">ASG</span><span class="tag">ALB</span><span class="tag">CloudWatch</span>
+            <span class="tag">Step Functions</span><span class="tag">Lambda</span><span class="tag">SSM</span>
+            <span class="tag">DynamoDB</span><span class="tag">Bedrock</span><span class="tag">Terraform</span>
+            <span class="tag">GitHub Actions</span><span class="tag">Python</span>
+          </div>
+        </div>
+
         <div class="project-card">
           <div class="project-card-header">
             <div class="project-title">Automated Cloud Cost Optimisation Bot</div>
             <a class="project-link" href="https://github.com/NkagisangCloud" target="_blank" rel="noopener">↗ GitHub</a>
           </div>
           <p class="project-desc">Event-driven bot that continuously analyses AWS spend, identifies waste, and executes automated remediation actions to reduce cloud costs.</p>
+          <details class="evidence">
+            <summary>View evidence screenshots (7)</summary>
+            <div class="screenshot-grid">
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/cost-bot/Athena_query_results.png" alt="Athena query results" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">Athena query results</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/cost-bot/Cost_report_email.png" alt="Cost report email" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">Cost report email</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/cost-bot/EventBridge_rule.png" alt="EventBridge rule" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">EventBridge rule</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/cost-bot/Lambda_function.png" alt="Lambda function" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">Lambda function</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/cost-bot/Lambda_function_overview.png" alt="Lambda function overview" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">Lambda function overview</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/cost-bot/S3_Partitioned_reports.png" alt="S3 Partitioned reports" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">S3 Partitioned reports</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/cost-bot/Successful_GitHub_Actions_run.png" alt="Successful GitHub Actions run" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">Successful GitHub Actions run</div>
+              </div>
+            </div>
+          </details>
           <div class="tag-row">
             <span class="tag">Lambda</span><span class="tag">EventBridge</span><span class="tag">Athena</span>
             <span class="tag">Python</span><span class="tag">Boto3</span>
@@ -447,6 +572,55 @@
             <a class="project-link" href="https://github.com/NkagisangCloud" target="_blank" rel="noopener">↗ GitHub</a>
           </div>
           <p class="project-desc">End-to-end GitOps pipeline with policy-as-code enforcement, OIDC keyless auth, and environment promotion gates across dev/staging/prod.</p>
+          <details class="evidence">
+            <summary>View evidence screenshots (11)</summary>
+            <div class="screenshot-grid">
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/gitops-pipeline/AWS_Config_rules.png" alt="AWS Config rules" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">AWS Config rules</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/gitops-pipeline/DynamoDB_Lock_Table.png" alt="DynamoDB Lock Table" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">DynamoDB Lock Table</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/gitops-pipeline/GitHub_Actions.png" alt="GitHub Actions" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">GitHub Actions</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/gitops-pipeline/GitHub_Environments_Folder.png" alt="GitHub Environments Folder" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">GitHub Environments Folder</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/gitops-pipeline/GitHub_Modules_Folder.png" alt="GitHub Modules Folder" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">GitHub Modules Folder</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/gitops-pipeline/GitHub_Policies_OPA_Folder.png" alt="GitHub Policies OPA Folder" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">GitHub Policies OPA Folder</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/gitops-pipeline/IAM_Policy.png" alt="IAM Policy" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">IAM Policy</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/gitops-pipeline/Prod_run_paused_at_Approval_Gate.png" alt="Prod run paused at Approval Gate" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">Prod run paused at Approval Gate</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/gitops-pipeline/S3_State_Bucket.png" alt="S3 State Bucket" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">S3 State Bucket</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/gitops-pipeline/Slack_Channel.png" alt="Slack Channel" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">Slack Channel</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/gitops-pipeline/Updated_README_md.png" alt="Updated README.md" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">Updated README.md</div>
+              </div>
+            </div>
+          </details>
           <div class="tag-row">
             <span class="tag">Terraform</span><span class="tag">GitHub Actions</span>
             <span class="tag">OPA/Conftest</span><span class="tag">OIDC</span>
@@ -459,6 +633,43 @@
             <a class="project-link" href="https://github.com/NkagisangCloud" target="_blank" rel="noopener">↗ GitHub</a>
           </div>
           <p class="project-desc">Multi-service containerised application deployed on serverless ECS Fargate with load balancing, auto-scaling, and centralised logging.</p>
+          <details class="evidence">
+            <summary>View evidence screenshots (8)</summary>
+            <div class="screenshot-grid">
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/ecs-fargate/ECR_Image.png" alt="ECR Image" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">ECR Image</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/ecs-fargate/ECS_service_running_cluster.png" alt="ECS service running cluster" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">ECS service running cluster</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/ecs-fargate/Flask_CICD_App_Repo.png" alt="Flask CICD App Repo" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">Flask CICD App Repo</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/ecs-fargate/GitHub_Actions_Pipeline.png" alt="GitHub Actions Pipeline" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">GitHub Actions Pipeline</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/ecs-fargate/Health_Endpoint.png" alt="Health Endpoint" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">Health Endpoint</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/ecs-fargate/IAM_Attached_Policies.png" alt="IAM Attached Policies" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">IAM Attached Policies</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/ecs-fargate/IAM_Trust_Relationship_OIDC.png" alt="IAM Trust Relationship OIDC" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">IAM Trust Relationship OIDC</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/ecs-fargate/Live_Web_App.png" alt="Live Web App" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">Live Web App</div>
+              </div>
+            </div>
+          </details>
           <div class="tag-row">
             <span class="tag">ECS Fargate</span><span class="tag">Docker</span>
             <span class="tag">ALB</span><span class="tag">CloudWatch</span>
@@ -471,6 +682,63 @@
             <a class="project-link" href="https://github.com/NkagisangCloud" target="_blank" rel="noopener">↗ GitHub</a>
           </div>
           <p class="project-desc">Highly-available multi-AZ VPC architecture with public/private subnets, NAT gateways, VPC endpoints, and security group segmentation.</p>
+          <details class="evidence">
+            <summary>View evidence screenshots (13)</summary>
+            <div class="screenshot-grid">
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/ha-vpc/EC2_instances.png" alt="EC2 instances" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">EC2 instances</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/ha-vpc/MySQL_showcasing_databases.png" alt="MySQL showcasing databases" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">MySQL showcasing databases</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/ha-vpc/SSM_start_server.png" alt="SSM start server" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">SSM start server</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/ha-vpc/ha_vpc_alb.png" alt="ha vpc alb" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">ha vpc alb</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/ha-vpc/ha_vpc_vpc.png" alt="ha vpc vpc" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">ha vpc vpc</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/ha-vpc/healthy_target_group.png" alt="healthy target group" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">healthy target group</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/ha-vpc/live_load_balancer.png" alt="live load balancer" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">live load balancer</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/ha-vpc/security_groups.png" alt="security groups" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">security groups</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/ha-vpc/subnets.png" alt="subnets" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">subnets</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/ha-vpc/target_group.png" alt="target group" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">target group</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/ha-vpc/terraform_destroy.png" alt="terraform destroy" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">terraform destroy</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/ha-vpc/terraform_output.png" alt="terraform output" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">terraform output</div>
+              </div>
+              <div class="screenshot-item">
+                <img class="screenshot-thumb" loading="lazy" src="screenshots/ha-vpc/terraform_state_list_%28all_resources%29.png" alt="terraform state list (all resources)" onclick="openLightbox(this.src, this.alt)" onerror="this.parentElement.style.display='none'" />
+                <div class="screenshot-caption">terraform state list (all resources)</div>
+              </div>
+            </div>
+          </details>
           <div class="tag-row">
             <span class="tag">VPC</span><span class="tag">Terraform</span>
             <span class="tag">NAT Gateway</span><span class="tag">VPC Endpoints</span>
@@ -609,6 +877,14 @@
         </div>
 
         <div class="skill-group">
+          <div class="skill-group-label">Resilience & Chaos</div>
+          <div class="skill-chips">
+            <span class="chip">Step Functions</span><span class="chip">SSM</span>
+            <span class="chip">ASG</span><span class="chip">Chaos Engineering</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
           <div class="skill-group-label">Security & Policy</div>
           <div class="skill-chips">
             <span class="chip">OPA Gatekeeper</span>
@@ -673,6 +949,12 @@
 
 </div>
 
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close" onclick="closeLightbox()">✕</span>
+  <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()" />
+</div>
+
 <!-- ── Visitor counter script ── -->
 <script>
   const API_URL = 'https://1yh2x427e4.execute-api.us-east-1.amazonaws.com/counter';
@@ -691,6 +973,24 @@
   }
 
   fetchVisitorCount();
+
+  // ── Screenshot lightbox ──
+  function openLightbox(src, alt) {
+    const img = document.getElementById('lightbox-img');
+    img.src = src;
+    img.alt = alt;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeLightbox();
+  });
 </script>
 
 </body>
